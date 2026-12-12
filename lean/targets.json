@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004445-BDA4-GameScoreEqualsExtractableGreenbergerHorneZeilingerFraction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive number of parties $n$, every positive common local dimension $d$, and every density operator $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, is the maximum score in the game below equal to the extractable GHZ fraction of that same state? The conjectured identity is\n$$\n\\max_{T,M} A_{n,d}(\\rho,T,M)=\\operatorname{EGF}_{n,d}(\\rho).\n$$",
+          "title": "Does the optimal game score equal the extractable Greenberger–Horne–Zeilinger fraction?",
+          "value": "It asks whether the extractable GHZ fraction completely determines the optimal game score for each shared state of a given local dimension."
+        },
+        "zh": {
+          "statement": "设有 $n$ 方，每方的局部维数均为 $d$，其中 $n,d$ 为任意正整数。对 $(\\mathbb C^d)^{\\otimes n}$ 上的任意密度算符 $\\rho$，下述游戏的最高得分是否等于同一个态的可提取 GHZ 分数？猜想的等式为\n$$\n\\max_{T,M} A_{n,d}(\\rho,T,M)=\\operatorname{EGF}_{n,d}(\\rho).\n$$",
+          "title": "最优游戏得分是否等于可提取的格林伯格–霍恩–蔡林格（GHZ）分数？",
+          "value": "这项猜想询问，对给定局部维数的每个共享态，其可提取 GHZ 分数是否完全决定游戏的最优得分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Alastair A. Abbott",
+          "Marc-Olivier Renou",
+          "Nicolas Gisin",
+          "Nicolas Brunner"
+        ],
+        "locator": "Page three, Conjecture One and Equation Nine. The extractable GHZ fraction is defined immediately after Equation Eight.",
+        "path": "README.md",
+        "prior_credit": "Tavakoli, Abbott, Renou, Gisin, and Brunner posed Conjecture One. Their construction preceding Equation Eight shows that the extractable GHZ fraction is achievable using the clock and shift encodings and the GHZ basis measurement.",
+        "revision": "d34e1206027f5560628bc5257e58265b7e48ead6",
+        "sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4"
+      },
+      "state": "preparing",
+      "target_digest": "53254aec1611c7e31f05bd1dffd31c10f8744479a4e25e71903caa88af7774fe"
+    }
+  }
 }
