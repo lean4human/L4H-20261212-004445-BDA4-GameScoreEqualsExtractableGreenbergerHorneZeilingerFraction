@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One party and one dimensional local systems are allowed as degenerate positive dimensions.",
+      "clause": "state-domain",
+      "conclusion": "The optimizations refer to the shared state on exactly this tensor product of local spaces.",
+      "definitions": "Joint indices are finite tuples of residues and the joint matrices act on their complex vector space.",
+      "dependencies": "The tensor product basis is indexed by tuples, using the natural representatives of residues.",
+      "hypotheses": "The positive dimensions give the nonempty party index and a finite residue type for each local system.",
+      "nonvacuity": "In each positive dimension the tensor product of local basis vectors defines a density operator.",
+      "quantifiers": "Every positive party count and common local dimension are taken before the shared state.",
+      "scope_and_credit": "Conjecture One specifies a shared state with common local dimension on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank deficient and mixed matrices satisfying both conditions are included in the quantifier.",
+      "clause": "density-operator",
+      "conclusion": "The existential common maximum is required separately for every such density operator.",
+      "definitions": "Positive semidefiniteness and unit trace characterize a density operator on the joint complex space.",
+      "dependencies": "The density predicate uses finite dimensional complex matrix positivity and trace from Mathlib.",
+      "hypotheses": "Both of the density hypotheses apply to the same matrix before either optimization is performed.",
+      "nonvacuity": "A diagonal projector onto one computational basis vector has trace one and is positive semidefinite.",
+      "quantifiers": "The universal quantifier ranges over every joint matrix subject to the two density conditions.",
+      "scope_and_credit": "The phrase every density operator expands the state hypothesis of Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero operators can pad Kraus representations of smaller rank, including unitary encodings.",
+      "clause": "local-encodings",
+      "conclusion": "The legal encodings are exactly the completely positive trace preserving maps between equal local dimensions.",
+      "definitions": "A Kraus family of size at most the square of the local dimension represents a linear map by Kraus conjugation.",
+      "dependencies": "The finite dimensional Kraus theorem bounds the number of operators by the dimension of the Choi matrix.",
+      "hypotheses": "Each family satisfies the sum of adjoint times operator equaling the local identity.",
+      "nonvacuity": "A family with an identity operator and zero for the other entries encodes the identity channel.",
+      "quantifiers": "Encodings provide an independent choice of channel for each party and every pair of its local inputs.",
+      "scope_and_credit": "The arbitrary local trace preserving transformations are the scenario on page two and enter Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual zero effects are allowed and the unique effect in joint dimension one is the identity.",
+      "clause": "joint-measurement",
+      "conclusion": "This defines the full measurement domain used by the optimization on the game side.",
+      "definitions": "A joint effect is a positive semidefinite complex matrix and the pointwise indexed effects sum to identity.",
+      "dependencies": "The outcome alphabet is the finite joint index and the effect sum uses that whole alphabet.",
+      "hypotheses": "The effect family depends on the output label and is fixed across all possible input pairs.",
+      "nonvacuity": "Placing the identity at a single label and zero at all remaining labels yields a joint measurement.",
+      "quantifiers": "The receiver selects one joint measurement with an effect for each joint output string.",
+      "scope_and_credit": "Page two defines the receiver measurement used in Equation One and in the page three conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one party only the sum branch occurs, and with local dimension one all residues are zero.",
+      "clause": "winning-output",
+      "conclusion": "Taking the effect of the resulting joint output implements the unique winning event.",
+      "definitions": "Coordinate zero is the sum of all first inputs and every later coordinate is the second input minus the first party second input.",
+      "dependencies": "Coordinate zero in the finite Lean index represents the first party in the one based source indexing.",
+      "hypotheses": "All inputs and outputs are residues, and the number of parties is positive so coordinate zero exists.",
+      "nonvacuity": "The residue sum and difference determine an output for each pair of admissible input strings.",
+      "quantifiers": "Every pair of joint input strings has exactly one output satisfying the winning conditions.",
+      "scope_and_credit": "The winning conditions and their modulo convention come from Equation Two on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one party the product gives one local kernel and zero padding contributes zero in each local sum.",
+      "clause": "tensor-of-channels",
+      "conclusion": "Contracting the product kernel against the shared matrix is the tensor product channel applied to that matrix.",
+      "definitions": "Each local kernel sums its Kraus matrix entry times the complex conjugate entry over the Kraus index.",
+      "dependencies": "The adjoint switches the row and column indices and conjugates the corresponding complex entry.",
+      "hypotheses": "Row and column indices of the shared matrix and its image are independent joint computational basis indices.",
+      "nonvacuity": "Identity Kraus families give the identity action on all shared matrix entries.",
+      "quantifiers": "The channel is selected at each party before multiplying the local kernels over all parties.",
+      "scope_and_credit": "Equation One uses the tensor product of the local maps, and the extractable fraction uses the same construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization is nonzero for positive dimension and becomes one for the sole pair when dimension is one.",
+      "clause": "uniform-game-score",
+      "conclusion": "The real part of the trace product therefore leaves the average winning probability unchanged.",
+      "definitions": "The reciprocal of the number of input pairs multiplies the sum of the traces with the winning effects.",
+      "dependencies": "The encoded state uses local inputs only and the measured effect is selected by the modular winning rule.",
+      "hypotheses": "For admissible channels and measurement effects each summand is a real Born probability.",
+      "nonvacuity": "Identity channels and a deterministic outcome measurement give an instance of the score definition.",
+      "quantifiers": "The outer and inner sums range independently over all joint first and second input strings.",
+      "scope_and_credit": "The displayed score substitutes Equation One and Equation Two into the average of Equation Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one party all strings are constant, and for local dimension one there is just one string.",
+      "clause": "ghz-projector",
+      "conclusion": "Every other matrix entry vanishes, giving the rank one projector in the extractable fraction.",
+      "definitions": "The uniform normalized vector is supported on the constant strings, giving projector entry one over the local dimension on pairs of such strings.",
+      "dependencies": "The outer product multiplies the real normalized amplitude with its conjugate.",
+      "hypotheses": "The positive party count supplies a first coordinate for testing whether each string is constant.",
+      "nonvacuity": "Exactly one constant string corresponds to each residue, so the uniform vector has squared norm one.",
+      "quantifiers": "The generalized GHZ projector is fixed by the party count and dimension for every state and strategy.",
+      "scope_and_credit": "Equation Five defines the generalized state and the definition after Equation Eight uses its projector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity and constant preparation channels remain valid at all positive dimensions, including dimension one.",
+      "clause": "extraction-optimization",
+      "conclusion": "The two extraction conjuncts require one family achieving the value and every legal family bounded above by it.",
+      "definitions": "The objective is the real trace of the tensor product channel output times the GHZ projector.",
+      "dependencies": "The objective uses the same tensor action and the normalized GHZ projector for all extraction choices.",
+      "hypotheses": "The same trace preservation condition is imposed on each local extraction channel.",
+      "nonvacuity": "Identity Kraus families show the domain is nonempty and the Choi matrices form a compact set in finite dimensions.",
+      "quantifiers": "The extraction optimization chooses one channel per party for the already fixed shared state.",
+      "scope_and_credit": "The arbitrary local channel fraction is the definition after Equation Eight on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides are one for local dimension one or for one party using state preparation and a deterministic encoding of the first input.",
+      "clause": "equal-attained-maxima",
+      "conclusion": "Game attainment and its universal bound are paired with extraction attainment and its universal bound at the same value.",
+      "definitions": "An attained maximum is a feasible score together with an upper bound on every feasible score.",
+      "dependencies": "The equality compares the game score with the extractable fraction on the same input state.",
+      "hypotheses": "Both legal domains use the same fixed state and each domain has its own witnesses and universal bounds.",
+      "nonvacuity": "The feasible classes are nonempty and compact in finite dimensions, and their continuous objectives attain maxima.",
+      "quantifiers": "For each density operator one real value is chosen after the party count, dimension, and state are fixed.",
+      "scope_and_credit": "Equation Nine is the five authors’ conjecture. Equation Eight supplies the achievable strategy and its lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e528f05637895f803ad5a678b7893e97a1b14548fe147cc567336ea3e03c4f98",
+  "repository": "lean4human/L4H-20261212-004445-BDA4-GameScoreEqualsExtractableGreenbergerHorneZeilingerFraction",
+  "reviewer_operation": "site-review-mJV3rinhiFyZtZKzWk75Dv_F1W8Urm-IV7Rv3VnaUVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit traces the domain and shared state to Conjecture One, the arbitrary local operations and joint measurement to the scenario, the winning rule and average to Equations One through Three, and the projector and extraction domain to Equation Five and the paragraph following Equation Eight. The Lean target expresses the two attained maxima with four conjuncts at one fixed state, preserving the equality in Equation Nine and its complete quantifier order.",
+  "source_digest": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4",
+  "target_id": "proposition"
+}
