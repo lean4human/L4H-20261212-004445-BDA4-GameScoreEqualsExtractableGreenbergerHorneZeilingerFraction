@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive number of parties $n$, every positive common local dimension $d$, and every density operator $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, is the maximum score in the game below equal to the extractable GHZ fraction of that same state? The conjectured identity is",
+      "id": "state-domain",
+      "lean_fragment": "  exact ∀ (n d : ℕ) (hn : 0 < n) (hd : 0 < d),\n    letI : NeZero n := NeZero.of_pos hn\n    letI : NeZero d := NeZero.of_pos hd\n    let JointIndex := Fin n → ZMod d\n    let JointMatrix := Matrix JointIndex JointIndex ℂ\n    let LocalMatrix := Matrix (ZMod d) (ZMod d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive number of parties $n$, every positive common local dimension $d$, and every density operator $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, is the maximum score in the game below equal to the extractable GHZ fraction of that same state? The conjectured identity is",
+      "id": "density-operator",
+      "lean_fragment": "    ∀ rho : JointMatrix, Matrix.PosSemidef rho → Matrix.trace rho = 1 →\n      ∃ value : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D=\\{0,\\ldots,d-1\\}$. Every party $k$ independently receives a uniform pair $(x_k,y_k)\\in D^2$ and applies a completely positive trace-preserving (CPTP) map $T^{(k)}_{x_k,y_k}$ from its local $d$-dimensional system to a $d$-dimensional system. It sends the output to a receiver. The receiver uses a single arbitrary joint positive operator-valued measure $M=\\{M_b:b\\in D^n\\}$, where each $M_b\\succeq 0$ and $\\sum_{b\\in D^n}M_b=I$.",
+      "id": "local-encodings",
+      "lean_fragment": "    let LocalMatrix := Matrix (ZMod d) (ZMod d) ℂ\n    let KrausFamily := Fin (d * d) → LocalMatrix\n    let LocalChannels := Fin n → KrausFamily\n    let Encodings := Fin n → ZMod d → ZMod d → KrausFamily\n    let Measurement := JointIndex → JointMatrix\n\n    let isTracePreserving (kraus : KrausFamily) : Prop :=\n      (∑ r : Fin (d * d), Matrix.conjTranspose (kraus r) * kraus r) =\n        (1 : LocalMatrix)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D=\\{0,\\ldots,d-1\\}$. Every party $k$ independently receives a uniform pair $(x_k,y_k)\\in D^2$ and applies a completely positive trace-preserving (CPTP) map $T^{(k)}_{x_k,y_k}$ from its local $d$-dimensional system to a $d$-dimensional system. It sends the output to a receiver. The receiver uses a single arbitrary joint positive operator-valued measure $M=\\{M_b:b\\in D^n\\}$, where each $M_b\\succeq 0$ and $\\sum_{b\\in D^n}M_b=I$.",
+      "id": "joint-measurement",
+      "lean_fragment": "    let isPOVM (effects : Measurement) : Prop :=\n      (∀ b : JointIndex, Matrix.PosSemidef (effects b)) ∧\n        (∑ b : JointIndex, effects b) = (1 : JointMatrix)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in D^n$, let $C(x,y)$ be the unique winning output. Its coordinates, computed modulo $d$, are\n$$\nC_1(x,y)=\\sum_{k=1}^n x_k,\\qquad\nC_k(x,y)=y_k-y_1\\quad (2\\le k\\le n).\n$$",
+      "id": "winning-output",
+      "lean_fragment": "    let winningOutput (x y : JointIndex) : JointIndex :=\n      fun k => if k = 0 then (∑ i : Fin n, x i) else y k - y 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_{n,d}(\\rho,T,M)=\\frac{1}{d^{2n}}\\sum_{x,y\\in D^n}\n\\operatorname{tr}\\!\\left[\n\\left(\\bigotimes_{k=1}^n T^{(k)}_{x_k,y_k}\\right)(\\rho)\\,M_{C(x,y)}\n\\right].",
+      "id": "tensor-of-channels",
+      "lean_fragment": "    let applyChannels (channels : LocalChannels) (rho : JointMatrix) : JointMatrix :=\n      fun a b => ∑ i : JointIndex, ∑ j : JointIndex,\n        rho i j * (∏ k : Fin n, ∑ r : Fin (d * d),\n          channels k r (a k) (i k) * star (channels k r (b k) (j k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The average winning probability is\n$$\nA_{n,d}(\\rho,T,M)=\\frac{1}{d^{2n}}\\sum_{x,y\\in D^n}\n\\operatorname{tr}\\!\\left[\n\\left(\\bigotimes_{k=1}^n T^{(k)}_{x_k,y_k}\\right)(\\rho)\\,M_{C(x,y)}\n\\right].\n$$",
+      "id": "uniform-game-score",
+      "lean_fragment": "    let gameScore (rho : JointMatrix) (encodings : Encodings)\n        (effects : Measurement) : ℝ :=\n      ((d : ℝ) ^ (2 * n))⁻¹ * ∑ x : JointIndex, ∑ y : JointIndex,\n        (Matrix.trace (applyChannels (fun k => encodings k (x k) (y k)) rho *\n          effects (winningOutput x y))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|j\\rangle$ for the computational basis vectors of $\\mathbb C^d$. The generalized GHZ state and its projector are\n$$\n|\\mathrm{GHZ}_{n,d}\\rangle=\\frac{1}{\\sqrt d}\\sum_{j=0}^{d-1}|j\\rangle^{\\otimes n},\n\\qquad P_{\\mathrm{GHZ}}=|\\mathrm{GHZ}_{n,d}\\rangle\\langle\\mathrm{GHZ}_{n,d}|.\n$$",
+      "id": "ghz-projector",
+      "lean_fragment": "    let ghzProjector : JointMatrix :=\n      fun a b =>\n        if (∀ k : Fin n, a k = a 0) ∧ (∀ k : Fin n, b k = b 0)\n        then (d : ℂ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The extractable GHZ fraction is\n$$\n\\operatorname{EGF}_{n,d}(\\rho)=\\max_{\\Lambda_1,\\ldots,\\Lambda_n}\n\\operatorname{tr}\\!\\left[\\left(\\bigotimes_{k=1}^n\\Lambda_k\\right)(\\rho)\\,P_{\\mathrm{GHZ}}\\right],\n$$\nwhere each $\\Lambda_k$ is an arbitrary CPTP map between $d$-dimensional systems. The maps $\\Lambda_k$ are chosen once for the fixed state. The game maximum independently ranges over every local input-dependent family $T$ and every joint measurement $M$ as defined above.",
+      "id": "extraction-optimization",
+      "lean_fragment": "    let ghzOverlap (rho : JointMatrix) (channels : LocalChannels) : ℝ :=\n      (Matrix.trace (applyChannels channels rho * ghzProjector)).re\n\n    ∀ rho : JointMatrix, Matrix.PosSemidef rho → Matrix.trace rho = 1 →\n      ∃ value : ℝ,\n        (∃ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) ∧ isPOVM effects ∧\n            gameScore rho encodings effects = value) ∧\n        (∀ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) → isPOVM effects →\n            gameScore rho encodings effects ≤ value) ∧\n        (∃ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) ∧ ghzOverlap rho channels = value) ∧\n        (∀ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) → ghzOverlap rho channels ≤ value)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive number of parties $n$, every positive common local dimension $d$, and every density operator $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, is the maximum score in the game below equal to the extractable GHZ fraction of that same state? The conjectured identity is\n$$\n\\max_{T,M} A_{n,d}(\\rho,T,M)=\\operatorname{EGF}_{n,d}(\\rho).\n$$",
+      "id": "equal-attained-maxima",
+      "lean_fragment": "    ∀ rho : JointMatrix, Matrix.PosSemidef rho → Matrix.trace rho = 1 →\n      ∃ value : ℝ,\n        (∃ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) ∧ isPOVM effects ∧\n            gameScore rho encodings effects = value) ∧\n        (∀ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) → isPOVM effects →\n            gameScore rho encodings effects ≤ value) ∧\n        (∃ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) ∧ ghzOverlap rho channels = value) ∧\n        (∀ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) → ghzOverlap rho channels ≤ value)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d34e1206027f5560628bc5257e58265b7e48ead6",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the game score and extractable fraction explicit finite dimensional matrix definitions, then requires both optimizations to attain the same value for every shared state.",
+      "credit": "Armin Tavakoli, Alastair A. Abbott, Marc-Olivier Renou, Nicolas Gisin, and Nicolas Brunner posed Conjecture One on page three of the first arXiv version in 2018. They established attainability of the extractable fraction in Equation Eight by combining local extraction channels with clock and shift encodings and a joint generalized GHZ basis measurement.",
+      "motivation": "The game tests entanglement with only a dimension constraint on the devices. For a fixed shared state, the conjecture asks whether the fraction of a generalized Greenberger–Horne–Zeilinger state extractable by local channels already determines the best possible game score.",
+      "statement": "For every positive number of parties $n$, every positive common local dimension $d$, and every density operator $\\rho$ on $(\\mathbb C^d)^{\\otimes n}$, is the maximum score in the game below equal to the extractable GHZ fraction of that same state? The conjectured identity is\n$$\n\\max_{T,M} A_{n,d}(\\rho,T,M)=\\operatorname{EGF}_{n,d}(\\rho).\n$$",
+      "title": "Does the optimal game score equal the extractable Greenberger–Horne–Zeilinger fraction?"
+    },
+    "zh": {
+      "contribution": "形式化给出游戏得分和可提取分数的有限维矩阵定义，并要求每个共享态的两项优化各自达到同一个最大值。",
+      "credit": "阿尔明·塔瓦科利、阿拉斯泰尔·阿博特、马克-奥利维耶·勒努、尼古拉·吉桑和尼古拉·布伦纳在二〇一八年预印本初版第三页提出猜想一。他们在式八通过局部提取信道、钟移编码和广义格林伯格–霍恩–蔡林格基的联合测量证明可提取分数能够达到。",
+      "motivation": "这个游戏在只约束设备局部维数的情况下检验纠缠。对每个固定共享态，猜想询问局部信道可提取的广义格林伯格–霍恩–蔡林格态分数是否已经决定了该游戏的最高得分。",
+      "statement": "设有 $n$ 方，每方的局部维数均为 $d$，其中 $n,d$ 为任意正整数。对 $(\\mathbb C^d)^{\\otimes n}$ 上的任意密度算符 $\\rho$，下述游戏的最高得分是否等于同一个态的可提取 GHZ 分数？猜想的等式为\n$$\n\\max_{T,M} A_{n,d}(\\rho,T,M)=\\operatorname{EGF}_{n,d}(\\rho).\n$$",
+      "title": "最优游戏得分是否等于可提取的格林伯格–霍恩–蔡林格（GHZ）分数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004445-BDA4-GameScoreEqualsExtractableGreenbergerHorneZeilingerFraction",
+  "review_scope": {
+    "boundary_cases": "With a single party the winning output is its first input, which can be sent by basis state preparation. A constant channel can prepare the one party GHZ vector. With local dimension one the unique valid outcome and the unique density operator give value one.",
+    "correspondence": {
+      "conclusion": "Every fixed state has a real value that is simultaneously attained and globally optimal in each of the two feasible classes.",
+      "correspondence": "Finite basis tuples realize the tensor product, Kraus matrices realize the local maps, and real parts of the trace products give the same real probabilities and overlaps.",
+      "definitions": "Equations One through Three give the game, Equation Five gives the normalized generalized GHZ state, and the paragraph after Equation Eight gives the extraction optimization.",
+      "hypotheses": "The state is a finite dimensional density operator and the transforms are local completely positive trace preserving maps. The receiver can choose any joint positive operator-valued measure.",
+      "reviewer": "site-review-mJV3rinhiFyZtZKzWk75Dv_F1W8Urm-IV7Rv3VnaUVo",
+      "scope": "Equation Eight proves attainability by a specified encoding and measurement. Equation Nine asks for optimality among all legal strategies. The Appendix C question concerns attainment at a specified separability count.",
+      "source_statement": "Conjecture One and Equation Nine of the first arXiv version assert equal optimal values for each shared state with the stated common local dimension."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib. Its mathematical interpretation uses the finite dimensional Kraus representation and the computational tensor product basis. The source’s lower bound is historical evidence for a direction of the conjecture.",
+    "domains": "The party count and local dimension are positive natural numbers. Joint indices are tuples of residues. Encodings and extraction maps have equal local input and output dimensions, and the measurement effects act on the joint output space.",
+    "nonvacuity": "Basis density projectors, the identity channel and deterministic measurements show all feasible classes are nonempty. The normalized Kraus families and measurements are closed and bounded in finite dimension, so the continuous objectives have attainable maxima.",
+    "preparer": "site-publication-d34e1206027f5560628bc5257e58265b7e48ead6",
+    "reviewer": "site-review-mJV3rinhiFyZtZKzWk75Dv_F1W8Urm-IV7Rv3VnaUVo",
+    "source_sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4",
+    "target_digest": "53254aec1611c7e31f05bd1dffd31c10f8744479a4e25e71903caa88af7774fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Alastair A. Abbott",
+      "Marc-Olivier Renou",
+      "Nicolas Gisin",
+      "Nicolas Brunner"
+    ],
+    "locator": "Page three, Conjecture One and Equation Nine. The extractable GHZ fraction is defined immediately after Equation Eight.",
+    "path": "README.md",
+    "prior_credit": "Tavakoli, Abbott, Renou, Gisin, and Brunner posed Conjecture One. Their construction preceding Equation Eight shows that the extractable GHZ fraction is achievable using the clock and shift encodings and the GHZ basis measurement.",
+    "revision": "d34e1206027f5560628bc5257e58265b7e48ead6",
+    "sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4"
+  },
+  "source_digest": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4",
+  "sources": {
+    "README.md": {
+      "sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n d : ℕ) (hn : 0 < n) (hd : 0 < d),\n    letI : NeZero n := NeZero.of_pos hn\n    letI : NeZero d := NeZero.of_pos hd\n    let JointIndex := Fin n → ZMod d\n    let JointMatrix := Matrix JointIndex JointIndex ℂ\n    let LocalMatrix := Matrix (ZMod d) (ZMod d) ℂ\n    let KrausFamily := Fin (d * d) → LocalMatrix\n    let LocalChannels := Fin n → KrausFamily\n    let Encodings := Fin n → ZMod d → ZMod d → KrausFamily\n    let Measurement := JointIndex → JointMatrix\n\n    let isTracePreserving (kraus : KrausFamily) : Prop :=\n      (∑ r : Fin (d * d), Matrix.conjTranspose (kraus r) * kraus r) =\n        (1 : LocalMatrix)\n    let isPOVM (effects : Measurement) : Prop :=\n      (∀ b : JointIndex, Matrix.PosSemidef (effects b)) ∧\n        (∑ b : JointIndex, effects b) = (1 : JointMatrix)\n\n    let applyChannels (channels : LocalChannels) (rho : JointMatrix) : JointMatrix :=\n      fun a b => ∑ i : JointIndex, ∑ j : JointIndex,\n        rho i j * (∏ k : Fin n, ∑ r : Fin (d * d),\n          channels k r (a k) (i k) * star (channels k r (b k) (j k)))\n    let winningOutput (x y : JointIndex) : JointIndex :=\n      fun k => if k = 0 then (∑ i : Fin n, x i) else y k - y 0\n    let ghzProjector : JointMatrix :=\n      fun a b =>\n        if (∀ k : Fin n, a k = a 0) ∧ (∀ k : Fin n, b k = b 0)\n        then (d : ℂ)⁻¹ else 0\n\n    let gameScore (rho : JointMatrix) (encodings : Encodings)\n        (effects : Measurement) : ℝ :=\n      ((d : ℝ) ^ (2 * n))⁻¹ * ∑ x : JointIndex, ∑ y : JointIndex,\n        (Matrix.trace (applyChannels (fun k => encodings k (x k) (y k)) rho *\n          effects (winningOutput x y))).re\n    let ghzOverlap (rho : JointMatrix) (channels : LocalChannels) : ℝ :=\n      (Matrix.trace (applyChannels channels rho * ghzProjector)).re\n\n    ∀ rho : JointMatrix, Matrix.PosSemidef rho → Matrix.trace rho = 1 →\n      ∃ value : ℝ,\n        (∃ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) ∧ isPOVM effects ∧\n            gameScore rho encodings effects = value) ∧\n        (∀ (encodings : Encodings) (effects : Measurement),\n          (∀ k x y, isTracePreserving (encodings k x y)) → isPOVM effects →\n            gameScore rho encodings effects ≤ value) ∧\n        (∃ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) ∧ ghzOverlap rho channels = value) ∧\n        (∀ channels : LocalChannels,\n          (∀ k, isTracePreserving (channels k)) → ghzOverlap rho channels ≤ value)\n",
+    "state": "preparing",
+    "target_digest": "53254aec1611c7e31f05bd1dffd31c10f8744479a4e25e71903caa88af7774fe"
+  },
+  "target_id": "proposition"
+}
