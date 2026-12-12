@@ -24,6 +24,30 @@
           "value": "这项猜想询问，对给定局部维数的每个共享态，其可提取 GHZ 分数是否完全决定游戏的最优得分。"
         }
       },
+      "review": {
+        "boundary_cases": "With a single party the winning output is its first input, which can be sent by basis state preparation. A constant channel can prepare the one party GHZ vector. With local dimension one the unique valid outcome and the unique density operator give value one.",
+        "correspondence": {
+          "conclusion": "Every fixed state has a real value that is simultaneously attained and globally optimal in each of the two feasible classes.",
+          "correspondence": "Finite basis tuples realize the tensor product, Kraus matrices realize the local maps, and real parts of the trace products give the same real probabilities and overlaps.",
+          "definitions": "Equations One through Three give the game, Equation Five gives the normalized generalized GHZ state, and the paragraph after Equation Eight gives the extraction optimization.",
+          "hypotheses": "The state is a finite dimensional density operator and the transforms are local completely positive trace preserving maps. The receiver can choose any joint positive operator-valued measure.",
+          "reviewer": "site-review-mJV3rinhiFyZtZKzWk75Dv_F1W8Urm-IV7Rv3VnaUVo",
+          "scope": "Equation Eight proves attainability by a specified encoding and measurement. Equation Nine asks for optimality among all legal strategies. The Appendix C question concerns attainment at a specified separability count.",
+          "source_statement": "Conjecture One and Equation Nine of the first arXiv version assert equal optimal values for each shared state with the stated common local dimension."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib. Its mathematical interpretation uses the finite dimensional Kraus representation and the computational tensor product basis. The source’s lower bound is historical evidence for a direction of the conjecture.",
+        "domains": "The party count and local dimension are positive natural numbers. Joint indices are tuples of residues. Encodings and extraction maps have equal local input and output dimensions, and the measurement effects act on the joint output space.",
+        "evidence": {
+          "audit_sha256": "1ae681acea7c1ee5e34eb5326c57c1bd01518d22cf02f7bc0d0e5317c87b4d35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e528f05637895f803ad5a678b7893e97a1b14548fe147cc567336ea3e03c4f98"
+        },
+        "nonvacuity": "Basis density projectors, the identity channel and deterministic measurements show all feasible classes are nonempty. The normalized Kraus families and measurements are closed and bounded in finite dimension, so the continuous objectives have attainable maxima.",
+        "preparer": "site-publication-d34e1206027f5560628bc5257e58265b7e48ead6",
+        "reviewer": "site-review-mJV3rinhiFyZtZKzWk75Dv_F1W8Urm-IV7Rv3VnaUVo",
+        "source_sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4",
+        "target_digest": "53254aec1611c7e31f05bd1dffd31c10f8744479a4e25e71903caa88af7774fe"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -38,7 +62,7 @@
         "revision": "d34e1206027f5560628bc5257e58265b7e48ead6",
         "sha256": "5a2b496b20871a56daf6d6ca9ea31cd2dc628cecd3096c699e2880365f728db4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53254aec1611c7e31f05bd1dffd31c10f8744479a4e25e71903caa88af7774fe"
     }
   }
